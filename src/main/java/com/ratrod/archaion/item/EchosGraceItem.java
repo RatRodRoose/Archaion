@@ -3,8 +3,11 @@ package com.ratrod.archaion.item;
 import com.ratrod.archaion.entities.projectile.EchoStarProjectile;
 import com.ratrod.archaion.registry.ACItems;
 import com.ratrod.archaion.registry.ACSounds;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.CommonComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -17,6 +20,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ProjectileWeaponItem;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -125,5 +129,13 @@ public class EchosGraceItem extends ProjectileWeaponItem {
     @Override
     public ItemStack getDefaultCreativeAmmo(@Nullable Player player, ItemStack projectileWeaponItem) {
         return ACItems.ECHO_CHARGE.get().getDefaultInstance();
+    }
+
+    @Override
+    public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        tooltipComponents.add(Component.translatable("item.archaion.echos_grace.desc",
+                Component.translatable("item.archaion.echos_grace.keyword.echo_charges").withStyle(ChatFormatting.AQUA))
+                .withStyle(ChatFormatting.DARK_GRAY));
+        tooltipComponents.add(CommonComponents.EMPTY);
     }
 }

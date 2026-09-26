@@ -1,12 +1,12 @@
 {
   "criteria": {
-    "impossible": {
-      "trigger": "minecraft:impossible"
+    "tick_player": {
+      "trigger": "minecraft:tick"
     }
   },
   "display": {
     "announce_to_chat": false,
-    "background": "archaion:block/reinforced_deepslate_bricks",
+    "background": "archaion:textures/block/reinforced_deepslate_bricks.png",
     "description": {
       "translate": "advancements.root.description"
     },
@@ -20,7 +20,7 @@
   },
   "requirements": [
     [
-      "impossible"
+      "tick_player"
     ]
   ],
   "sends_telemetry_event": true
