@@ -207,7 +207,7 @@ public class LastOfDeepslate extends Monster implements ACEntity<LastOfDeepslate
             }
 
         } else {
-            if (this.getSleepingState() != SleepingState.SLEEPING) {
+            if (this.getSleepingState() != SleepingState.SLEEPING && !this.isRemoved()) {
                 if (tickCount % 8 == 0) {
                     ParticleEmitterInfo info = new ParticleEmitterInfo(Archaion.prefix("lod_aura"));
                     AAALevel.addParticle(level(), info.position(this.position().add(this.getDeltaMovement().scale(3)).add(0, 0.5, 0)).scale(1.25F));
@@ -215,7 +215,7 @@ public class LastOfDeepslate extends Monster implements ACEntity<LastOfDeepslate
 
                 if (tickCount % 20 == 0 && this.getPhase() == 2) {
                     ParticleEmitterInfo info = new ParticleEmitterInfo(Archaion.prefix("lod_smoking"));
-                    AAALevel.addParticle(level(), info.bindOnEntity(this).position(0, 3, 0).scale(1.5F));
+                    AAALevel.addParticle(level(), info.position(this.position().add(0, 3, 0)).scale(1.5F));
                 }
             }
         }

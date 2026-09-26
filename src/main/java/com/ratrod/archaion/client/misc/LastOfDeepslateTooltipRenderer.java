@@ -67,6 +67,7 @@ public class LastOfDeepslateTooltipRenderer {
             return null;
         }
 
-        return (LastOfDeepslate) hit.getEntity();
+        Entity lookedAt = hit.getEntity();
+        return lookedAt instanceof LastOfDeepslate lastOfDeepslate ? lastOfDeepslate : null;
     }
 }

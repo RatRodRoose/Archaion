@@ -4,12 +4,15 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.SpawnData;
 import net.minecraft.world.level.Spawner;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.trialspawner.PlayerDetector;
@@ -19,6 +22,7 @@ import net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerData;
 import net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
 public class ACTrialSpawnerBlockEntity extends BlockEntity implements TrialSpawner.StateAccessor, Spawner {
@@ -46,9 +50,27 @@ public class ACTrialSpawnerBlockEntity extends BlockEntity implements TrialSpawn
         super.loadAdditional(input, registries);
         this.trialSpawner = this.trialSpawner.codec().parse(NbtOps.INSTANCE, input).resultOrPartial(LOGGER::error).orElse(this.trialSpawner);
         this.applyVariantConfig();
+        EntityType<?> savedMob = this.readSpawnDataEntity(input);
+        if (savedMob != null) {
+            this.setEntityId(savedMob, this.level != null ? this.level.getRandom() : RandomSource.create());
+        }
         if (this.level != null) {
             this.markUpdated();
         }
+    }
+
+    @Nullable
+    private EntityType<?> readSpawnDataEntity(CompoundTag input) {
+        CompoundTag spawnData = input.getCompound("data").getCompound("spawn_data").getCompound(SpawnData.ENTITY_TAG);
+        String id = spawnData.getString("id");
+        if (id.isEmpty()) {
+            return null;
+        }
+        ResourceLocation location = ResourceLocation.tryParse(id);
+        if (location == null) {
+            return null;
+        }
+        return BuiltInRegistries.ENTITY_TYPE.getOptional(location).orElse(null);
     }
 
     @Override
