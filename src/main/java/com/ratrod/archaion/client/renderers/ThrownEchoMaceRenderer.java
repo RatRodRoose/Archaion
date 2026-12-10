@@ -30,7 +30,7 @@ public class ThrownEchoMaceRenderer extends EntityRenderer<ThrownEchoMace> {
         poseStack.pushPose();
         poseStack.scale(2.0F, 2.0F, 2.0F);
         poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entity.yRotO, entity.getYRot()) - 90.0F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(-entity.tickCount * 30));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(-(entity.tickCount + partialTicks) * 30));
         Minecraft.getInstance().getItemRenderer().renderStatic(entity.getThrownStack(), ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY, poseStack, buffer, entity.level(), 0);
         poseStack.popPose();
         super.render(entity, yaw, partialTicks, poseStack, buffer, packedLight);
